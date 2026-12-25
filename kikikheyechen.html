@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>কী কী খেয়েছেন? বাংলাদেশের জেলার বিখ্যাত খাবার</title>
+<meta name="description" content="বাংলাদেশের কোন জেলার বিখ্যাত খাবার আপনি খেয়েছেন? টিক দিন, স্কোর দেখুন আর বন্ধুদের সঙ্গে শেয়ার করুন।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f8f2;--ink:#10281c;--card:#fff;--leaf:#0b6b45;--mango:#ffc53d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1c15;--ink:#eaf5ec;--card:#172b21;--leaf:#2f9e6e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',sans-serif;padding:20px 16px 130px}
+main{max-width:720px;margin:auto}
+h1{font-size:2.3rem;line-height:1.2;margin:8px 0}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}
+#list button{font:inherit;text-align:left;padding:10px 12px;border:2px solid var(--leaf);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+#list button b{display:block;font-size:1.1rem}
+#list button[aria-pressed=true]{background:var(--mango);border-color:var(--mango);color:#10281c}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--leaf);color:#fff;padding:10px 16px;text-align:center}
+footer button{font:inherit;font-weight:700;border:0;border-radius:8px;background:var(--mango);color:#10281c;padding:8px 18px;margin:4px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<div style="text-align:right;font-weight:700">Made BY Adham</div>
+<h1>কী কী খেয়েছেন?</h1>
+<p>যে জেলার খাবার খেয়েছেন, তাতে চাপ দিন।</p>
+<div id="list"></div>
+</main>
+<footer>
+<div id="score" aria-live="polite"></div>
+<button id="share">ফলাফল শেয়ার করুন</button>
+<button id="reset">নতুন করে শুরু</button>
+</footer>
+<script>
+const data="বগুড়া:দই|কুমিল্লা:রসমালাই|টাঙ্গাইল:চমচম|নাটোর:কাঁচাগোল্লা|ময়মনসিংহ:মুক্তাগাছার মণ্ডা|নেত্রকোনা:বালিশ মিষ্টি|চাঁপাইনবাবগঞ্জ:আম|দিনাজপুর:লিচু|রংপুর:হাঁড়িভাঙা আম|ঠাকুরগাঁও:সূর্যাপুরী আম|পঞ্চগড়:চা|গাইবান্ধা:রসমঞ্জরি|নওগাঁ:প্যারা সন্দেশ|ঢাকা:বাকরখানি|নরসিংদী:সাগর কলা|গোপালগঞ্জ:রসগোল্লা|ফরিদপুর:খেজুর গুড়|চট্টগ্রাম:মেজবানি মাংস|কক্সবাজার:শুঁটকি|রাঙ্গামাটি:বাঁশ কোড়ল|ব্রাহ্মণবাড়িয়া:ছানামুখী|চাঁদপুর:ইলিশ|সিলেট:সাতকরা দিয়ে মাংস|মৌলভীবাজার:সাত রঙের চা|খুলনা:চুইঝালের মাংস|বাগেরহাট:চিংড়ি|সাতক্ষীরা:সন্দেশ|যশোর:খেজুর গুড়ের সন্দেশ|কুষ্টিয়া:তিলের খাজা|মেহেরপুর:সাবিত্রী মিষ্টি|ভোলা:মহিষের দই|শেরপুর:তুলশীমালা চাল|গাজীপুর:কাঁঠাল|মানিকগঞ্জ:হাজারি গুড়|মুন্সিগঞ্জ:ভাগ্যকুলের মিষ্টি|নারায়ণগঞ্জ:রাবড়ি|রাজবাড়ী:চমচম|মাদারীপুর:খেজুরের রস|শরীয়তপুর:বিবিখানা পিঠা|কিশোরগঞ্জ:অষ্টগ্রামের পনির|জামালপুর:ছানার পায়েস|রাজশাহী:কালাই রুটি|জয়পুরহাট:কচুর লতি|পাবনা:ঘি|সিরাজগঞ্জ:পানিতোয়া|নীলফামারী:ডোমারের সন্দেশ|কুড়িগ্রাম:ক্ষীরমোহন|লালমনিরহাট:ভুট্টা|হবিগঞ্জ:চা|সুনামগঞ্জ:হাওরের মাছ|ফেনী:খন্ডলের মিষ্টি|নোয়াখালী:নারকেল নাড়ু|লক্ষ্মীপুর:মহিষের দই|খাগড়াছড়ি:পাজন|বান্দরবান:ব্যাম্বু চিকেন|নড়াইল:পেড়া সন্দেশ|মাগুরা:রসমালাই|ঝিনাইদহ:কলা|চুয়াডাঙ্গা:খেজুর গুড়|বরিশাল:আমড়া|পটুয়াখালী:মুগ ডাল|বরগুনা:চুইয়া পিঠা|পিরোজপুর:মাল্টা|ঝালকাঠি:পেয়ারা".split("|").map(s=>s.split(":"));
+const bn=n=>n.toLocaleString("bn-BD");
+let picked=new Set();
+try{picked=new Set(JSON.parse(localStorage.getItem("khabar"))||[])}catch(e){}
+const title=()=>{const r=picked.size/data.length;return r>.75?"ভোজনরসিক সম্রাট":r>.4?"পাকা খাদক":r>.15?"উঠতি ভোজনরসিক":"এখনো অনেক খাওয়া বাকি"};
+const text=()=>`আমি ${bn(data.length)}টির মধ্যে ${bn(picked.size)}টি জেলার খাবার খেয়েছি`;
+function update(){
+ score.textContent=`${text()}। ${title()}!`;
+ try{localStorage.setItem("khabar",JSON.stringify([...picked]))}catch(e){}
+}
+data.forEach(([d,f])=>{
+ const b=document.createElement("button");
+ b.innerHTML=`<b>${f}</b>${d}`;
+ b.setAttribute("aria-pressed",picked.has(d));
+ b.onclick=()=>{picked.has(d)?picked.delete(d):picked.add(d);b.setAttribute("aria-pressed",picked.has(d));update()};
+ list.append(b);
+});
+reset.onclick=()=>{picked.clear();list.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",false));update()};
+share.onclick=async()=>{
+ await document.fonts.ready;
+ const c=document.createElement("canvas");c.width=c.height=1080;
+ const x=c.getContext("2d");
+ x.fillStyle="#0b6b45";x.fillRect(0,0,1080,1080);
+ x.textAlign="center";
+ const put=(t,y,s,col)=>{x.fillStyle=col;x.font=`700 ${s}px 'Hind Siliguri',sans-serif`;x.fillText(t,540,y,1000)};
+ put("কী কী খেয়েছেন?",200,80,"#fff");
+ put(`${bn(picked.size)}/${bn(data.length)}`,520,230,"#ffc53d");
+ put(title(),700,70,"#fff");
+ put("আপনি কয়টা খেয়েছেন?",900,55,"#fff");
+ c.toBlob(async blob=>{
+  const file=new File([blob],"amar-score.png",{type:"image/png"});
+  const msg={files:[file],text:`${text()}। আপনি? ${location.href}`};
+  if(navigator.canShare&&navigator.canShare(msg)){try{await navigator.share(msg)}catch(e){}}
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;a.click()}
+ });
+};
+update();
+</script>
+</body>
+</html>
