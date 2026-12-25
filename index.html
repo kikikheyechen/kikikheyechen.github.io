@@ -34,6 +34,49 @@ footer button{font:inherit;font-weight:700;border:0;border-radius:8px;background
 </head>
 <body>
 <main>
+<div id="open" style="display:none;background:#ffc53d;color:#10281c;padding:12px;border-radius:10px;text-align:center;margin-bottom:12px">
+<b>শেয়ার করতে সাইটটি ব্রাউজারে খুলুন</b><br>
+<a id="go" style="display:inline-block;background:#0b6b45;color:#fff;padding:8px 18px;border-radius:8px;margin:6px;text-decoration:none"></a><br>
+<small>কাজ না হলে ⋮ বা ••• মেনু থেকে Open in external browser চাপুন।</small>
+</div>
+<script>
+if(/FBAN|FBAV|FB_IAB|Instagram|Messenger|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent)){
+ const box2=document.getElementById("open"),go=document.getElementById("go");
+ const here=location.host+location.pathname;
+ if(/Android/i.test(navigator.userAgent)){
+  go.textContent="Chrome-এ খুলুন";
+  go.href="intent://"+here+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent("https://"+here+"?stay=1")+";end";
+  box2.style.display="block";
+  if(!location.search.includes("stay"))location.href=go.href;
+ }else if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){
+  go.textContent="Safari-তে খুলুন";
+  go.href="x-safari-https://"+here;
+  box2.style.display="block";
+ }
+}
+</script>
+<div id="open" style="display:none;background:#ffc53d;color:#10281c;padding:12px;border-radius:10px;margin-bottom:12px;text-align:center">
+<a id="openlink" style="color:#10281c;font-weight:700;font-size:1.2rem"></a>
+<div>না খুললে ⋮ বা ••• মেনু থেকে ব্রাউজারে খুলুন।</div>
+</div>
+<script>
+(()=>{
+const ua=navigator.userAgent;
+if(!/FBAN|FBAV|FB_IAB|Instagram|Messenger|TikTok|musical_ly|; wv\)/i.test(ua))return;
+const addr=location.host+location.pathname+location.search;
+const box=document.getElementById("open"),a=document.getElementById("openlink");
+if(/Android/i.test(ua)){
+ a.href="intent://"+addr+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent("https://"+addr)+";end";
+ a.textContent="Chrome-এ খুলতে এখানে চাপুন";
+ try{if(!sessionStorage.getItem("tried")){sessionStorage.setItem("tried","1");location.href=a.href}}catch(e){}
+}else if(/iPhone|iPad|iPod/i.test(ua)){
+ a.href="x-safari-https://"+addr;
+ a.textContent="Safari-তে খুলতে এখানে চাপুন";
+}else return;
+box.style.display="block";
+})();
+</script>
+
 <div style="text-align:right;font-weight:700">Made BY Adham</div>
 <h1>কী কী খেয়েছেন?</h1>
 <p>যে জেলার খাবার খেয়েছেন, তাতে চাপ দিন।</p>
