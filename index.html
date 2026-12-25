@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>কী কী খেয়েছেন? বাংলাদেশের জেলার বিখ্যাত খাবার</title>
 <meta name="description" content="বাংলাদেশের কোন জেলার বিখ্যাত খাবার আপনি খেয়েছেন? টিক দিন, স্কোর দেখুন আর বন্ধুদের সঙ্গে শেয়ার করুন।">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kikikheyechen.github.io/">
+<meta property="og:title" content="কী কী খেয়েছেন? ৬৪ জেলার বিখ্যাত খাবার">
+<meta property="og:description" content="আপনি কয়টা খেয়েছেন? টিক দিন, নিজের ম্যাপ বানান!">
+<meta property="og:image" content="https://kikikheyechen.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f8f2;--ink:#10281c;--card:#fff;--leaf:#0b6b45;--mango:#ffc53d;color-scheme:light}
@@ -38,8 +46,8 @@ footer button{font:inherit;font-weight:700;border:0;border-radius:8px;background
 </footer>
 <div id="box" role="dialog" aria-label="ফলাফল শেয়ার">
 <img id="pic" alt="আমার খাবারের ম্যাপ"><br>
-<button id="send">ছবিসহ শেয়ার (সব অ্যাপ)</button><br>
-<a id="fb" target="_blank">Facebook</a><a id="wa" target="_blank">WhatsApp</a><a id="ms">Messenger</a><br>
+<button id="send">ম্যাপের ছবি শেয়ার করুন</button><br>
+<button id="fb">Facebook-এ ছবি পোস্ট</button><a id="wa" target="_blank">WhatsApp</a><a id="ms">Messenger</a><br>
 <button id="save">ছবি ডাউনলোড (Instagram, TikTok)</button><button id="close">ফিরে যান</button>
 <p><small>ম্যাপের সীমানা: geoBoundaries (CC BY 4.0), পরিবর্তিত</small></p>
 </div>
@@ -83,11 +91,11 @@ share.onclick=async()=>{
  x.font="700 15px 'Hind Siliguri',sans-serif";x.lineWidth=4;x.strokeStyle="#fff";x.fillStyle="#10281c";
  list2.forEach(([n,[d,cx,cy]])=>{if(ate.has(n)){x.strokeText(n,cx,cy+8);x.fillText(n,cx,cy+8)}});
  x.restore();
- put("আপনি কয়টা খেয়েছেন?",1335,42,"#0b6b45");
+ put("আপনি কয়টা খেয়েছেন?",1295,38,"#0b6b45");
+ put("kikikheyechen.github.io",1338,32,"#10281c");
  pic.src=c.toDataURL("image/png");
  c.toBlob(bl=>file=new File([bl],"amar-khabar-map.png",{type:"image/png"}));
  const u=encodeURIComponent(location.href);
- fb.href="https://www.facebook.com/sharer/sharer.php?u="+u;
  wa.href="https://wa.me/?text="+encodeURIComponent(text()+"। আপনি? "+location.href);
  ms.href="fb-messenger://share?link="+u;
  box.style.display="block";
@@ -95,8 +103,9 @@ share.onclick=async()=>{
 const download=()=>{const a=document.createElement("a");a.href=pic.src;a.download="amar-khabar-map.png";a.click()};
 save.onclick=download;
 close.onclick=()=>box.style.display="none";
+fb.onclick=()=>{download();alert("ম্যাপের ছবি ডাউনলোড হয়েছে। Facebook খুলে Photo/video চেপে ছবিটি বেছে পোস্ট করুন।");window.open("https://www.facebook.com/","_blank")};
 send.onclick=async()=>{
- const msg={files:[file],text:`${text()}। আপনি? ${location.href}`};
+ const msg={files:[file]};
  if(navigator.canShare&&navigator.canShare(msg)){try{await navigator.share(msg)}catch(e){}}
  else{download();alert("ছবি ডাউনলোড হয়েছে। এবার যে অ্যাপে চান পোস্ট করুন।")}
 };
