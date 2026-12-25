@@ -46,8 +46,9 @@ footer button{font:inherit;font-weight:700;border:0;border-radius:8px;background
 </footer>
 <div id="box" role="dialog" aria-label="ফলাফল শেয়ার">
 <img id="pic" alt="আমার খাবারের ম্যাপ"><br>
+<p id="note" role="status"></p>
 <button id="send">ম্যাপের ছবি শেয়ার করুন</button><br>
-<button id="fb">Facebook-এ ছবি পোস্ট</button><a id="wa" target="_blank">WhatsApp</a><a id="ms">Messenger</a><br>
+<button id="fb">Facebook</button><a id="wa" target="_blank">WhatsApp</a><a id="ms">Messenger</a><br>
 <button id="save">ছবি ডাউনলোড (Instagram, TikTok)</button><button id="close">ফিরে যান</button>
 <p><small>ম্যাপের সীমানা: geoBoundaries (CC BY 4.0), পরিবর্তিত</small></p>
 </div>
@@ -103,12 +104,22 @@ share.onclick=async()=>{
 const download=()=>{const a=document.createElement("a");a.href=pic.src;a.download="amar-khabar-map.png";a.click()};
 save.onclick=download;
 close.onclick=()=>box.style.display="none";
-fb.onclick=()=>{download();alert("ম্যাপের ছবি ডাউনলোড হয়েছে। Facebook খুলে Photo/video চেপে ছবিটি বেছে পোস্ট করুন।");window.open("https://www.facebook.com/","_blank")};
-send.onclick=async()=>{
- const msg={files:[file]};
- if(navigator.canShare&&navigator.canShare(msg)){try{await navigator.share(msg)}catch(e){}}
- else{download();alert("ছবি ডাউনলোড হয়েছে। এবার যে অ্যাপে চান পোস্ট করুন।")}
-};
+const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const inApp=/FBAN|FBAV|FB_IAB|Instagram|Messenger|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
+async function shareImage(site){
+ const data={files:[file]};
+ if(file&&navigator.canShare&&navigator.canShare(data)){
+  try{await navigator.share(data)}catch(e){if(e.name!=="AbortError")note.textContent="শেয়ার হয়নি। আবার চাপুন।"}
+  return;
+ }
+ if(inApp||mobile){note.textContent="এই ব্রাউজার থেকে ছবি শেয়ার করা যাচ্ছে না। ওপরের ⋮ মেনু থেকে Chrome বা Safari-তে খুলুন, অথবা ছবিতে চেপে ধরে সেভ করুন।";return}
+ if(site)window.open(site,"_blank");
+ try{await navigator.clipboard.write([new ClipboardItem({"image/png":file})]);note.textContent="ছবি কপি হয়েছে। পোস্টের ঘরে Ctrl+V চাপুন।"}
+ catch(e){download();note.textContent="ছবি ডাউনলোড হয়েছে। পোস্টে Photo থেকে ছবিটি দিন।"}
+}
+send.onclick=()=>shareImage();
+fb.onclick=()=>shareImage("https://www.facebook.com/");
+if(mobile)for(const el of [wa,ms]){el.removeAttribute("target");el.onclick=e=>{e.preventDefault();shareImage()}}
 update();
 </script>
 </body>
