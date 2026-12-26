@@ -90,6 +90,7 @@ box.style.display="block";
 <div id="box" role="dialog" aria-label="ফলাফল শেয়ার">
 <img id="pic" alt="আমার খাবারের ম্যাপ"><br>
 <p id="note" role="status"></p>
+<p>তালিকায় Facebook না এলে:<br><button id="alt">১. ছবি সেভ করুন</button><a id="app" href="https://www.facebook.com/" target="_blank">২. Facebook খুলুন</a><br><small>তারপর Photo চেপে সেভ করা ছবিটি বেছে পোস্ট করুন।</small></p>
 <button id="send">ম্যাপের ছবি শেয়ার করুন</button><br>
 <button id="fb">Facebook</button><a id="wa" target="_blank">WhatsApp</a><a id="ms">Messenger</a><br>
 <button id="save">ছবি ডাউনলোড (Instagram, TikTok)</button><button id="close">ফিরে যান</button>
@@ -161,6 +162,12 @@ async function shareImage(site){
  catch(e){download();note.textContent="ছবি ডাউনলোড হয়েছে। পোস্টে Photo থেকে ছবিটি দিন।"}
 }
 send.onclick=()=>shareImage();
+alt.onclick=()=>{
+ if(!file)return;
+ const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="amar-khabar-map-"+Date.now()+".png";document.body.append(a);a.click();a.remove();
+ note.textContent="ছবি Downloads-এ সেভ হওয়ার কথা। এবার Facebook খুলুন।";
+};
+if(/Android/i.test(navigator.userAgent)){app.href="intent://www.facebook.com/#Intent;scheme=https;package=com.facebook.katana;S.browser_fallback_url=https%3A%2F%2Fm.facebook.com%2F;end";app.removeAttribute("target")}
 fb.onclick=()=>shareImage("https://www.facebook.com/");
 if(mobile)for(const el of [wa,ms]){el.removeAttribute("target");el.onclick=e=>{e.preventDefault();shareImage()}}
 update();
